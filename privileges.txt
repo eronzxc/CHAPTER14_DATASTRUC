@@ -1,0 +1,75 @@
+# AARON LUDWIG A. ALTAR
+# CPE3A - CPE7
+# Privileges 
+
+# Create a base User class
+class User:
+    # Initialize user attributes
+    def __init__(self, first_name, last_name, email):
+        self.first_name = first_name
+        self.last_name = last_name
+        self.email = email
+
+    # Method to describe the user
+    def describe_user(self):
+        print("User Information:")
+        print(f"Name: {self.first_name} {self.last_name}")
+        print(f"Email: {self.email}")
+
+
+# Create a separate Privileges class
+class Privileges:
+    # Initialize privileges list
+    def __init__(self):
+        self._privileges = [
+            "can add post",
+            "can delete post",
+            "can ban user",
+            "can reset passwords"
+        ]
+
+    # Getter method
+    def get_privileges(self):
+        return self._privileges
+
+    # Setter method
+    def set_privileges(self, privileges):
+        self._privileges = privileges
+
+    # Method to display privileges
+    def show_privileges(self):
+        print("Administrator Privileges:")
+        for privilege in self._privileges:
+            print(f"- {privilege}")
+
+
+# Create an Admin class that inherits from User
+class Admin(User):
+    # Initialize admin attributes
+    def __init__(self, first_name, last_name, email):
+        super().__init__(first_name, last_name, email)
+
+        # Privileges instance as an attribute (Exercise 2 requirement)
+        self.privileges = Privileges()
+
+
+# ---------- MAIN PROGRAM ----------
+# Create an Admin instance
+admin = Admin("Aaron", "Altar", "2320616@ub.edu.ph")
+
+# Describe admin
+admin.describe_user()
+
+# Show default privileges
+admin.privileges.show_privileges()
+
+# Update privileges using setter
+admin.privileges.set_privileges([
+    "can add post",
+    "can delete post",
+    "can manage users"
+])
+
+print("\nUpdated Privileges:")
+# Show updated privileges
+admin.privileges.show_privileges()
